@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/_Project/Scripts/Core/CampaignProgress.cs" Link="CampaignProgress.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Objectives/ObjectiveTracker.cs" Link="ObjectiveTracker.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Progression/ExperienceProgression.cs" Link="ExperienceProgression.cs" />
+  </ItemGroup>
+</Project>

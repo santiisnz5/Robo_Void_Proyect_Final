@@ -1,0 +1,14 @@
+{
+  "name": "RobotSurvivor.Editor",
+  "rootNamespace": "RobotSurvivor.EditorTools",
+  "references": [
+    "RobotSurvivor.Runtime",
+    "RobotSurvivor.Voxel.Editor",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

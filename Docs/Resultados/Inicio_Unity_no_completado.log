@@ -1,0 +1,10 @@
+Unity Editor version:    6000.5.10f1 (3bd4f66ad299)
+[Licensing::IpcConnector] Error: Failed to connect to LicenseClient-root channel (error code: 0x80000000) .
+[Licensing::IpcConnector] Error: Connection to channel: "LicenseClient-root" failed; code: "0x80000000"
+[Licensing::IpcConnector] Error: Failed to connect to LicenseClient-root channel (error code: 0x80000000) .
+[Licensing::IpcConnector] Error: Failed to connect to LicenseClient-root-6000.5.10 channel (error code: 0x80000000) .
+[Licensing::IpcConnector] Error: Connection to channel: "LicenseClient-root-6000.5.10" failed; code: "0x80000000"
+[Licensing::IpcConnector] Error: Failed to connect to LicenseClient-root-6000.5.10 channel (error code: 0x80000000) .
+[Licensing::Module] Error: Licensing initialization failed after 0.00s
+
+El proceso del editor termino con codigo 1. No se ejecutaron pruebas nativas ni BuildPipeline.

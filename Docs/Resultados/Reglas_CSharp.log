@@ -1,0 +1,19 @@
+PASS normal campaign: four times 600 seconds
+PASS quick campaign: four times 60 seconds
+PASS duration validation
+PASS delta validation
+PASS zero delta cannot advance play
+PASS overload increases pressure and stays bounded
+PASS normal stages never request a boss
+PASS phase reset preserves total time
+PASS kill reward exactly once
+PASS three distinct devices required
+PASS defense progress can pause and resume
+PASS new stage resets objectives
+PASS all objective rewards counted once
+PASS 100 XP produces four choices and four overflow
+PASS XP reset discards level and pending choices
+PASS negative XP rejected
+PASS XP conserved under 10,000 random awards
+PASS 100 varied campaigns keep portal and boss invariants
+RESULT: 18 scenarios passed; 32703 assertions. These checks exercise pure rules, not Unity physics, rendering or audio.

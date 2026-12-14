@@ -1,0 +1,660 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83611027bf265e72b0f6ca84e131c0e3, type: 3}
+  m_Name: GameCatalog
+  m_EditorClassIdentifier: 
+  weapons:
+  - id: 0
+    title: Lanzatuercas
+    description: "Dispara automaticamente a objetivos visibles. Cada nivel aumenta
+      danio y alcance, reduce la espera y cada dos niveles a\xF1ade un disparo."
+    maxLevel: 8
+    damage: 14
+    growth: 0.2
+    cooldown: 0.7
+    range: 22
+    rangeGrowth: 0.5
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "M\xE1s tuercas hacia objetivos distintos."
+    attackRateSynergy: "Reduce el intervalo entre r\xE1fagas."
+  - id: 1
+    title: Sierra orbital
+    description: "Hojas que orbitan al robot. Los proyectiles adicionales agregan
+      hojas. Cada nivel aumenta da\xF1o y radio. La velocidad de ataque acelera el
+      giro y los ticks de contacto."
+    maxLevel: 8
+    damage: 8
+    growth: 0.25
+    cooldown: 0.45
+    range: 2.4
+    rangeGrowth: 0.2
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "A\xF1ade hojas equidistantes en la \xF3rbita."
+    attackRateSynergy: Acelera el giro y los ticks de contacto.
+  - id: 2
+    title: Bobina electrica
+    description: Rayos con saltos de hasta 6 m; cada salto comprueba LOS.
+    maxLevel: 8
+    damage: 10
+    growth: 0.2
+    cooldown: 1.5
+    range: 12
+    rangeGrowth: 0.75
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "M\xE1s rayos iniciales y m\xE1s saltos por rayo."
+    attackRateSynergy: Reduce el intervalo entre descargas.
+  - id: 3
+    title: Lanzamisiles
+    description: "Misiles que persiguen al objetivo elegido y explotan al impactar.
+      Causan da\xF1o de \xE1rea en 3.5 m con l\xEDnea de visi\xF3n. Si pierden el
+      objetivo, siguen recto."
+    maxLevel: 8
+    damage: 28
+    growth: 0.25
+    cooldown: 2.2
+    range: 24
+    rangeGrowth: 1
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "M\xE1s misiles hacia objetivos distintos."
+    attackRateSynergy: Reduce el intervalo de lanzamiento.
+  - id: 4
+    title: Discos de Rebote
+    description: "Discos magn\xE9ticos: tres rebotes base contra paredes y enemigos;
+      el nivel aumenta velocidad y rebotes."
+    maxLevel: 8
+    damage: 17
+    growth: 0.2
+    cooldown: 1.1
+    range: 22
+    rangeGrowth: 0.4
+    projectiles: 1
+    projectileSpeed: 23
+    lifetime: 6
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "M\xE1s discos simult\xE1neos."
+    attackRateSynergy: Reduce el intervalo entre discos.
+  - id: 5
+    title: "Clavadora Neum\xE1tica"
+    description: Barras de acero que atraviesan todos los enemigos; las paredes las
+      detienen.
+    maxLevel: 8
+    damage: 24
+    growth: 0.2
+    cooldown: 1.6
+    range: 26
+    rangeGrowth: 0.4
+    projectiles: 1
+    projectileSpeed: 52
+    lifetime: 4
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "M\xE1s barras repartidas entre enemigos."
+    attackRateSynergy: Reduce el intervalo de disparo.
+  - id: 6
+    title: "Mortero de \xC1cido"
+    description: "Botes parab\xF3licos; charcos durante 5 s, da\xF1o peri\xF3dico
+      y ralentizaci\xF3n del 30%."
+    maxLevel: 8
+    damage: 5
+    growth: 0.2
+    cooldown: 3.2
+    range: 18
+    rangeGrowth: 0.4
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 5
+    tickInterval: 0.4
+    areaRadius: 3
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "M\xE1s botes y zonas de \xE1cido."
+    attackRateSynergy: "M\xE1s lanzamientos y ticks de \xE1cido m\xE1s frecuentes."
+  - id: 7
+    title: Pulso Gravitacional
+    description: "Conos que apuntan a la mayor densidad visible y empujan f\xEDsicamente
+      a los enemigos."
+    maxLevel: 8
+    damage: 20
+    growth: 0.2
+    cooldown: 2.6
+    range: 8
+    rangeGrowth: 0.4
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "M\xE1s conos distintos hasta cubrir 360\xB0."
+    attackRateSynergy: Reduce el intervalo entre pulsos.
+  - id: 8
+    title: "L\xE1ser Industrial"
+    description: Corte continuo de 1.5 s; reasigna al instante un blanco muerto o
+      bloqueado.
+    maxLevel: 8
+    damage: 6
+    growth: 0.2
+    cooldown: 3.5
+    range: 20
+    rangeGrowth: 0.4
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "M\xE1s haces independientes hacia blancos distintos."
+    attackRateSynergy: Acelera los ticks de corte y reduce la espera.
+  - id: 9
+    title: Radiador de Plasma
+    description: "Conos de plasma c\xFAbico; ignoran el 50% de armadura y se detienen
+      ante paredes."
+    maxLevel: 8
+    damage: 4
+    growth: 0.2
+    cooldown: 0.25
+    range: 6
+    rangeGrowth: 0.4
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "M\xE1s boquillas orientadas a distintas direcciones."
+    attackRateSynergy: Acelera los ticks del plasma.
+  - id: 10
+    title: "Bah\xEDa de Micro-Drones"
+    description: "Drones que orbitan, persiguen disparando r\xE1fagas y explotan
+      al agotar la bater\xEDa."
+    maxLevel: 8
+    damage: 5
+    growth: 0.2
+    cooldown: 8
+    range: 22
+    rangeGrowth: 0.4
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 5
+    tickInterval: 0.55
+    areaRadius: 2.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "M\xE1s drones por despliegue."
+    attackRateSynergy: "Reconstrucci\xF3n y r\xE1fagas de drones m\xE1s r\xE1pidas."
+  - id: 11
+    title: "Minas Magn\xE9ticas"
+    description: Minas que aterrizan, detectan, saltan, se adhieren y detonan tras
+      0.4 s.
+    maxLevel: 8
+    damage: 34
+    growth: 0.2
+    cooldown: 3.5
+    range: 14
+    rangeGrowth: 0.4
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 10
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "M\xE1s minas desplegadas en abanico."
+    attackRateSynergy: Reduce el intervalo de despliegue.
+  - id: 12
+    title: Agujas de Viento
+    description: "Dispara dos agujas r\xE1pidas. El parpadeo de Aero-X recarga el
+      arma."
+    maxLevel: 8
+    damage: 7
+    growth: 0.2
+    cooldown: 0.64
+    range: 17
+    rangeGrowth: 0.4
+    projectiles: 2
+    projectileSpeed: 38
+    lifetime: 1.2
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "A\xF1ade agujas repartidas entre los enemigos visibles."
+    attackRateSynergy: "Reduce el intervalo entre r\xE1fagas."
+  - id: 13
+    title: "Red de Inducci\xF3n"
+    description: Descarga electricidad alrededor del objetivo y ralentiza un 40%
+      a los enemigos alcanzados.
+    maxLevel: 8
+    damage: 9
+    growth: 0.2
+    cooldown: 1.15
+    range: 14
+    rangeGrowth: 0.4
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 1.65
+    tickInterval: 0.15
+    areaRadius: 2.6
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.4
+    armorPenetration: 0
+    projectileSynergy: "A\xF1ade descargas dirigidas a m\xE1s objetivos visibles."
+    attackRateSynergy: Reduce el intervalo entre descargas.
+  - id: 14
+    title: "Ca\xF1\xF3n de Escoria"
+    description: "Dispara escoria a corta distancia. Estalla al chocar y da\xF1a
+      a los enemigos cercanos."
+    maxLevel: 8
+    damage: 14
+    growth: 0.2
+    cooldown: 0.95
+    range: 9
+    rangeGrowth: 0.4
+    projectiles: 1
+    projectileSpeed: 19
+    lifetime: 1.1
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 2.7
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "Lanza m\xE1s cargas explosivas."
+    attackRateSynergy: Reduce el intervalo de disparo.
+  - id: 15
+    title: "Aguij\xF3n Cobalto"
+    description: "Rayo de precisi\xF3n instant\xE1neo que ignora el 35% de la armadura
+      del objetivo."
+    maxLevel: 8
+    damage: 18
+    growth: 0.2
+    cooldown: 0.93
+    range: 26
+    rangeGrowth: 0.4
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 3.5
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 8
+    slow: 0.3
+    armorPenetration: 0.35
+    projectileSynergy: "A\xF1ade rayos simult\xE1neos hacia los objetivos visibles."
+    attackRateSynergy: Reduce la espera entre disparos.
+  - id: 16
+    title: "Emisor Isot\xF3pico"
+    description: "Emite un pulso alrededor del chasis. Da\xF1a y empuja a hasta tres
+      enemigos visibles."
+    maxLevel: 8
+    damage: 13
+    growth: 0.2
+    cooldown: 1.25
+    range: 6
+    rangeGrowth: 0.25
+    projectiles: 1
+    projectileSpeed: 25
+    lifetime: 4
+    duration: 1.5
+    tickInterval: 0.15
+    areaRadius: 6
+    bounces: 3
+    chainJumps: 2
+    chainRange: 6
+    chainFalloff: 0.85
+    coneAngle: 70
+    knockback: 5
+    slow: 0.3
+    armorPenetration: 0
+    projectileSynergy: "Cada proyectil adicional permite alcanzar a tres enemigos
+      m\xE1s."
+    attackRateSynergy: Reduce el intervalo entre pulsos.
+  strengths:
+  - id: 0
+    title: Salud maxima
+    description: +20 salud maxima y recupera 20 de vida por nivel.
+    value: 20
+  - id: 1
+    title: Ataque
+    description: +18% de daño base de todas las armas por nivel.
+    value: 0.18
+  - id: 2
+    title: Armadura
+    description: +15 armadura por nivel. Reduce el danio recibido.
+    value: 15
+  - id: 3
+    title: Movimiento
+    description: +7% velocidad base por nivel.
+    value: 0.07
+  - id: 4
+    title: Velocidad de ataque
+    description: +14% de cadencia base por nivel en todas las armas.
+    value: 0.14
+  - id: 5
+    title: Cantidad de proyectiles
+    description: +1 disparo, hoja orbital o salto electrico por nivel.
+    value: 1
+  - id: 6
+    title: Robo de vida
+    description: Recupera el 1% del danio efectivo causado por nivel.
+    value: 0.01
+  - id: 7
+    title: "Precisi\xF3n"
+    description: "+4 puntos porcentuales de probabilidad de cr\xEDtico por nivel.
+      Los cr\xEDticos duplican el da\xF1o. M\xE1ximo total del 75%."
+    value: 0.04
+  - id: 8
+    title: Alcance
+    description: "+6% de alcance de armas por nivel. Ampl\xEDa la \xF3rbita de la
+      Sierra y la distancia entre saltos de la Bobina."
+    value: 0.06
+  - id: 9
+    title: "Radio de \xE1rea"
+    description: +8% al radio de las explosiones y los charcos de tus armas por nivel.
+    value: 0.08
+  - id: 10
+    title: Recarga de esquiva
+    description: +9% a la velocidad de recarga de tu esquiva por nivel.
+    value: 0.09
+  - id: 11
+    title: "Regeneraci\xF3n"
+    description: Recupera 0.55 puntos de vida por segundo por nivel.
+    value: 0.55
+  - id: 12
+    title: Magnetismo
+    description: "+1 m al radio de atracci\xF3n de los cristales de experiencia por
+      nivel."
+    value: 1
+  items:
+  - title: Placa de repuesto
+    description: +15 salud maxima y recupera 15 de vida por copia.
+    rarity: 0
+    effect: 0
+    value: 15
+    secondary: 0
+  - title: Iman de recogida
+    description: +1.5 metros al radio de atraccion de experiencia por copia.
+    rarity: 0
+    effect: 1
+    value: 1.5
+    secondary: 0
+  - title: Motor auxiliar
+    description: +5% velocidad de movimiento base por copia.
+    rarity: 1
+    effect: 2
+    value: 0.05
+    secondary: 0
+  - title: Refrigerador
+    description: +8% frecuencia de ataque base por copia.
+    rarity: 1
+    effect: 3
+    value: 0.08
+    secondary: 0
+  - title: Condensador
+    description: +15% danio base de todas las armas por copia.
+    rarity: 2
+    effect: 4
+    value: 0.15
+    secondary: 0
+  - title: Municion doble
+    description: +1 proyectil, hoja orbital o salto electrico por copia.
+    rarity: 2
+    effect: 5
+    value: 1
+    secondary: 0
+  - title: Nucleo vampirico
+    description: Recupera un 2% adicional del danio efectivo como vida por copia.
+    rarity: 3
+    effect: 6
+    value: 0.02
+    secondary: 0
+  - title: Reactor legendario
+    description: +25% danio base y +25 salud maxima por copia.
+    rarity: 3
+    effect: 7
+    value: 0.25
+    secondary: 25
+  - title: "Aleaci\xF3n cer\xE1mica"
+    description: "+8 puntos de armadura por copia. El da\xF1o recibido se multiplica
+      por 100 / (100 + armadura)."
+    rarity: 0
+    effect: 8
+    value: 8
+    secondary: 0
+  - title: Nanorreplicador
+    description: Repara 0.65 puntos de vida por segundo activo por copia.
+    rarity: 1
+    effect: 9
+    value: 0.65
+    secondary: 0
+  - title: Descarga de represalia
+    description: "Al sufrir da\xF1o, descarga 18 de da\xF1o por copia a cada enemigo
+      visible a 5 m. Recarga 3 s."
+    rarity: 2
+    effect: 10
+    value: 18
+    secondary: 0
+  - title: Escudo de fase
+    description: "Absorbe una parte del siguiente impacto. Recarga 12 s. Absorci\xF3n
+      acumulada = 0.6 \xD7 copias / (1 + 0.6 \xD7 copias)."
+    rarity: 3
+    effect: 11
+    value: 0.6
+    secondary: 0
+  - title: Visor calibrado
+    description: "+3 puntos porcentuales de probabilidad de cr\xEDtico por copia.
+      M\xE1ximo total del 75%."
+    rarity: 1
+    effect: 12
+    value: 0.03
+    secondary: 0
+  - title: "Lente telesc\xF3pica"
+    description: +5% al alcance de las armas y de los saltos de la Bobina por copia.
+    rarity: 1
+    effect: 13
+    value: 0.05
+    secondary: 0
+  - title: Difusor de impacto
+    description: +7% al radio de las explosiones y los charcos de tus armas por copia.
+    rarity: 1
+    effect: 14
+    value: 0.07
+    secondary: 0
+  - title: "Rel\xE9 de evasi\xF3n"
+    description: +10% a la velocidad de recarga de tu esquiva por copia.
+    rarity: 1
+    effect: 15
+    value: 0.1
+    secondary: 0
+  - title: "V\xE1lvula de impulso"
+    description: +8% a la altura de tu salto normal por copia.
+    rarity: 1
+    effect: 16
+    value: 0.08
+    secondary: 0
+  - title: "Actuador de precisi\xF3n"
+    description: "Cada copia permite a tus armas ignorar 6 puntos porcentuales de
+      la armadura restante del objetivo. M\xE1ximo del 80% por \xEDtems."
+    rarity: 1
+    effect: 17
+    value: 0.06
+    secondary: 0
+  - title: "Supresor cin\xE9tico"
+    description: "Reduce el da\xF1o de los proyectiles enemigos. Cada copia aporta
+      0.06 al factor de protecci\xF3n, con rendimiento decreciente."
+    rarity: 1
+    effect: 18
+    value: 0.06
+    secondary: 0
+  - title: "Pist\xF3n de arranque"
+    description: +15% a la velocidad de tus balas, misiles, discos, barras y disparos
+      de dron por copia.
+    rarity: 1
+    effect: 19
+    value: 0.15
+    secondary: 0
+  - title: Junta protectora
+    description: +5 puntos de armadura por copia.
+    rarity: 0
+    effect: 8
+    value: 5
+    secondary: 0
+  - title: Kit de sellado
+    description: Recupera 0.3 puntos de vida por segundo por copia.
+    rarity: 0
+    effect: 9
+    value: 0.3
+    secondary: 0
+  rarityWeights:
+  - 38
+  - 54
+  - 7
+  - 1

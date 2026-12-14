@@ -1,0 +1,172 @@
+ROBO-VOID / ROBOT SURVIVOR
+Contexto del desarrollo y estado del proyecto
+Última compilación registrada en el chat · 7 de diciembre de 2026
+
+1. PROYECTO Y ARRANQUE
+
+- Proyecto en D:\game\RobotSurvivor. El nombre del proyecto y del ejecutable es Robot Survivor. El menú muestra ROBO-VOID.
+- Roguelike de supervivencia 3D para un jugador. Tiene cámara en tercera persona, robots voxel, combate automático contra hordas, cuatro fases industriales y muerte permanente por intento. Megabonk fue una referencia para el ritmo del combate, el relieve y la selección de personaje.
+- Motor Unity 6000.5.10f1, revisión 3bd4f66ad299. C#, Universal Render Pipeline 17.5.0 e Input System 1.20.1.
+- Escena activa del juego completo — Assets/_Project/Scenes/02_VoxelRoguelike.unity. Las escenas 00_ProjectSetup y 01_PlayablePrototype corresponden a etapas anteriores.
+- Ejecutable actualizado — Builds/Windows/RobotSurvivor.exe. La carpeta RobotSurvivor_Data y las bibliotecas contiguas forman parte del ejecutable.
+- Menú de Unity para generar recursos, prefabs, capas y la escena — Tools > Setup Complete Voxel Roguelike. El código está en VoxelGameBootstrapper.cs. También existen opciones para actualizar el jugador, enemigos, computadoras, arsenal y arena final.
+- Requisito de trabajo que abrió el proyecto — C# funcional, compilable y modular, con métodos completos y sin pseudocódigo ni TODO. Se pidió que la escena fuera jugable desde Unity y que el arsenal se pudiera probar desde el Inspector.
+
+2. MENÚ, HUD Y CONTROLES
+
+- El juego abre directamente en el menú animado. Se quitaron la pantalla de carga y el logotipo de Unity. La preparación comienza detrás del menú. Si se pulsa Jugar durante ese intervalo, se guarda la acción y se abre el hangar al terminar.
+- El menú replica la composición de la referencia de ROBO-VOID con tipografía de píxeles, fondo de ciudad industrial voxel al atardecer, robot naranja y azotea. La panorámica oscila horizontalmente en un ciclo de 28 segundos. El título, el panel y los botones quedan fijos.
+- Acciones del menú — Jugar, Desafíos, Inventario, Progreso, Ajustes, Salir y el acceso discreto a Prueba rápida. Inventario muestra el catálogo. Progreso muestra el historial de partidas normales.
+- Al pulsar Jugar aparece el hangar. Permite ver y girar el modelo 3D, cambiar de chasis, consultar su pasiva y arma inicial, ver retos de los chasis bloqueados y confirmar el personaje. Los botones Mover y Evasión previsualizan animaciones de los chasis con movimientos propios.
+- El HUD sigue la referencia visual del chat, centrado en la interfaz. Muestra nivel y barra de EXP arriba, vida y retrato, cuatro armas con nivel, cuatro espacios de fortalezas, fase y reloj, objetivos, mapas y marcadores, ítems acumulados y barras de vida de jefe y minijefes. El inventario en pausa detalla las copias y el beneficio total de cada ítem.
+- WASD mueve respecto a la cámara. El ratón maneja la cámara. Espacio activa el salto alto del jugador y Shift izquierdo su evasión. Solo el personaje jugable tiene salto. E interactúa con objetos y portales. Mantener TAB abre el mapa sin detener el combate. I abre el inventario. Escape pausa, cierra superposiciones o regresa. F3 cambia el perfil gráfico. F1 abre herramientas de prueba si se habilitan en Ajustes.
+- La cámara sigue con suavidad y comprueba paredes. La orientación del chasis sigue el movimiento. Las armas cuentan con cuatro puntos de montaje y buscan blancos independientemente de la orientación de cámara y chasis.
+
+3. CAMPAÑA, MAPA Y OBJETIVOS
+
+- Medidas de las fases 1, 2 y 3 — 300 × 300, 350 × 350 y 400 × 400 m. La arena final mide 120 × 120 m. El mapa mayor, los arranques, el relieve voxel, las estructuras, los pasillos y los objetivos se ajustaron para que las partidas tuvieran recorridos distintos.
+- Las primeras tres fases duran 10 minutos cada una en el modo normal y 60 segundos cada una en Prueba rápida. Al llegar al límite se activa la sobrecarga y se habilita el portal. El avance conserva armas, fortalezas, ítems, nivel, EXP y bonificaciones del intento.
+- Los portales se ampliaron y se activan con E al acercarse. La transición incluye al robot entrando, fundido a negro y, al avanzar a otra fase, una animación del robot saliendo por el portal de llegada.
+- La propuesta inicial situaba al jefe de fase 4 al minuto 10. Después se adelantó a la entrada a esa fase y se añadió el objetivo de desactivar pilares. El jefe es un tanque colosal con orugas, cañones dobles, luces rojas y barra de vida. El centro tiene una zona abierta y los cuatro pilares grandes están en colinas, junto con montículos de chatarra en los bordes. Esta distribución sucedió a la primera idea de una arena plana.
+- El jefe queda protegido por cuatro pilares de 12 m distribuidos en cimas distintas. Hay que permanecer 20 s seguidos en el radio de 8 m de cada uno. Salir reinicia la cuenta, pausar la congela y el pilar desactivado queda apagado. Apagar los cuatro permite dañar al jefe. Su derrota habilita el portal final de victoria.
+- El mapa y radar revelan terreno y marcadores durante la exploración con un radio de 30 m. La exploración permanece registrada durante el intento y vuelve a empezar con una partida nueva. Se marcan computadoras, chatarras, balizas, generador, élite, portales y pilares según su estado.
+- Objetivos opcionales por fase — eliminar a un élite marcado, activar tres balizas y permanecer en la zona del generador. El HUD comunica la dirección, el progreso y la recompensa. El élite da 40, 60, 80 o 100 EXP según la fase antes del multiplicador. Activar las balizas da +10 % al ataque y defender el generador da +20 de salud máxima, fuera de las ranuras de fortalezas.
+- Computadoras y chatarra — 12 computadoras y 24 montones en cada una de las tres primeras fases. La fase final tiene 4 computadoras y 8 montones. Sus ubicaciones se vuelven a sortear en cada partida.
+- Cada computadora ofrece tres ítems aleatorios y permite elegir uno. La pantalla se apaga al usarla y se reactiva con otro intento. Buscar un montón de chatarra con E puede soltar EXP o un potenciador. El cartucho de atributos da +50 % a salud máxima, daño, armadura, velocidad y cadencia durante 20 s. El imán atrae las orbes presentes en el sector. El duplicador da EXP ×2 durante 20 s.
+- Pilares de recompensa — cuatro en la fase 1, cinco en la 2, seis en la 3 y tres en la final. Con E ofrecen tres opciones de las que se elige una, como una mejora, un ítem, reparación o EXP. Escape permite salir y volver. Los pilares de escudo apagados también ofrecen recompensa.
+
+4. ARTE VOXEL Y REFERENCIAS
+
+- Escala original — 1 unidad de Unity = 16 vóxeles. VoxelMeshBuilder elimina caras ocultas y fusiona caras coplanares del mismo color y emisión. Usa colores de vértice, bloques nítidos, sombreado URP Simple Lit, materiales compartidos con GPU Instancing y Bloom para las emisiones.
+- El robot original usa armadura naranja escalonada, articulaciones oscuras, visor y núcleo cian. Se pidió animar brazos y piernas al andar y adaptar la animación al desplazamiento y la velocidad reales.
+- Los enemigos base se inspiraron en el robot humanoide oscuro del chat, con núcleo y ojos rojos. El artillero usa una referencia aparte de dron cúbico con dos rotores, antenas, ojo rojo y escape central. El tanque colosal, el francotirador esbelto y el kamikaze monorrueda tienen referencias propias.
+- La computadora de referencia tiene carcasa azul oscura, teclado, pantalla emisiva, rejillas y conductos. El piso de referencia usa placas de metal, rejillas, rieles, bordes de acero, luces y franjas de advertencia.
+- La fase 1 tomó como referencia una fábrica con cintas, prensa, ventilación, almacenes y paneles industriales. La fase 2 conserva su lenguaje industrial en morado, la fase 3 en rojo y la arena final usa acero y luces ámbar. Los acentos del piso y las estructuras son cian, violeta, rojo y ámbar según la fase.
+- La solicitud de armonizar todo el escenario se aplicó a paredes, cintas, columnas, armarios, cajas, escombros, computadoras, pilares y chatarra. El acabado de acero se comparte y los detalles se adaptaron a cada forma. Los muros tienen respiraderos y paneles verticales. Las cintas tienen raíles y marcas de seguridad. Los objetos interactivos conservan indicadores de uso.
+
+Paleta base pedida en el diseño original
+- Piso #181C26 / rejilla #232938. Paredes #364156 / borde #556482.
+- Jugador #FF9F1C / secundario #EAEAEA / articulaciones #2B2D42 / visor #00F5D4.
+- Metal de armas #E0E6ED. Enemigos #2B232C / núcleo #FF2A54 / élite #FF6B35 / sobrecarga #FF0055.
+- EXP original #80FFDB. El sistema posterior usa tres colores según la variante de la orbe.
+- Computadoras #1D3557 / pantalla #06D6A0. Portal #240046 / vórtice #9B5DE5 / centro #F15BB5.
+- Rarezas de ítem — común #CFD8DC, poco común #00E676, épica #AA00FF y legendaria #FFB703.
+
+Referencias del chat
+- Adjuntos identificados por nombre — Gemini_Generated_Image_ai3st9ai3st9ai3s.jpg para el jugador, Gemini_Generated_Image_sn8dnysn8dnysn8d.jpg para el enemigo, la variante (1) para el jefe y la variante (2) para el dron, Gemini_Generated_Image_pp6e2zpp6e2zpp6e.jpg para las computadoras, Gemini_Generated_Image_v96xdfv96xdfv96x.jpg para la fábrica y Gemini_Generated_Image_69e3al69e3al69e3.jpg para el HUD.
+- Otros adjuntos mostrados directamente en el chat — selección de personaje, cinco chasis especiales, francotirador, kamikaze, piso industrial y menú ROBO-VOID. El fondo de menú generado e integrado está en Assets/_Project/Resources/Menu/RoboVoidMenuCity.png.
+
+5. CHASIS, PASIVAS Y ANIMACIONES
+
+- Centinela — robot industrial naranja. Su arma inicial es el Lanzatuercas. Es el chasis inicial del modo normal.
+- Espectro — robot de inspección azul con hombreras compactas. Lleva Lanzatuercas.
+- Bastión — robot de seguridad violeta, más robusto visualmente. Lleva Lanzatuercas.
+- Aero-X — ámbar y blanco, aletas traseras y visor cian. +25 % de velocidad y −20 % de salud inicial. Patina con inercia y giros suaves. La última corrección hizo recto el recorrido de sus piernas y coordinó el impulso con pelvis, torso y brazos según la velocidad. Blink Dash lo oculta brevemente, permite cruzar paredes delgadas y enemigos durante la evasión y recarga Agujas de Viento, su arma inicial.
+- Tesla-V — armazón técnico asimétrico, bobinas y aros cian. Los aros son pequeños, flotan y se animan independientemente de brazos y piernas. Levita con oscilación e inmunidad a peligros terrestres. Salto Voltaico deja arcos que dañan y paralizan al despegar y aterrizar. Inducción de campo da +20 % de daño a armas de energía, un salto adicional a la Bobina y +20 % de radio a las armas de área compatibles. Su arma inicial es Red de Inducción.
+- Pyros — tanque carmesí con núcleo y visor naranjas. +25 % de salud base. Sus talones emiten llamaradas y acelera si mantiene una trayectoria recta más de dos segundos. Estallido Propulsado deja humo y fuego y empuja al salir. Sobrecarga Térmica, al golpear o sufrir daño, da +25 % de cadencia durante 3 s y aplica quemadura cercana con línea despejada. Su arma inicial es Cañón de Escoria.
+- Azel — chasis aerodinámico azul cobalto y blanco con visor cian. Cambia de dirección al instante y tiene 20 % de crítico base. Filo de Cobalto da +35 % de velocidad durante 1,8 s tras una baja y permite bloquear el siguiente impacto de proyectil en esa ventana. Su Deslizamiento de Fase deja estela azul y, con evasión perfecta, recarga las armas. Su arma inicial es Aguijón Cobalto.
+- Bio-Core — tanque gris oscuro con núcleo reactor y conductos verde neón. Tiene 35 de armadura base. Sus pisadas pesadas emiten ondas verdes y un pequeño temblor de cámara. Pulso Radioactivo sale cada 6 s, ralentiza un 65 % durante 2,5 s a enemigos visibles a 6 m y convierte el 30 % del daño evitado por armadura y escudos en EXP. Foso Tóxico aplica un pisotón, un segundo de invulnerabilidad y un charco estático. Su arma inicial es Emisor Isotópico.
+
+6. COMBATE, ARMAS Y ESTADÍSTICAS
+
+- WeaponBase y AutoWeapon coordinan 17 armas modulares. El pedido inicial era de cuatro armas, seguido por la ampliación explícita a doce y luego cinco armas propias para los chasis añadidos. Cada chasis sale con su arma principal de nivel 1 y tres huecos. Una copia actualiza la misma ranura hasta nivel 8. Al llenar las cuatro ranuras, las tarjetas ofrecen únicamente mejoras aplicables de las armas equipadas. Se excluyen las mejoras al máximo y hay opciones de emergencia cuando se agota el catálogo disponible.
+- La detección cubre 360°. Se ordenan los blancos por distancia y se comprueba LOS desde el firePoint al centro del enemigo con obstáculos en la capa Obstacle. Si el más cercano está tapado, se busca el siguiente. Si faltan blancos despejados, el arma espera. Una ráfaga reparte proyectiles entre blancos distintos y los repite cíclicamente si sobran disparos. Las paredes detienen los proyectiles normales.
+- Ataque afecta el daño global. Velocidad de ataque acelera activaciones y los ticks que correspondan. Cantidad de proyectiles aumenta los elementos propios de cada arma. Robo de vida se calcula sobre daño efectivo, con límites para conservar el reto. Las tarjetas de mejora explican las sinergias con las armas equipadas.
+
+Arsenal y mecánicas solicitadas
+  1. Lanzatuercas / NutLauncherWeapon / #FFD166 — tuercas cinéticas rectas, repartidas entre blancos.
+  2. Sierra Orbital / OrbitalSawWeapon / #00BBF9 — hojas equidistantes, con más giro y ticks al aumentar la cadencia.
+  3. Bobina Eléctrica / ElectricCoilWeapon / #72EFDD — rayos quebrados, cadenas con LOS por salto y más descargas y saltos con proyectiles adicionales.
+  4. Lanzamisiles / MissileLauncherWeapon / #FF5400 — misiles guiados que detonan en enemigos o paredes y hacen daño de área.
+  5. Discos de Rebote / RicochetDiscWeapon / #FF007F — discos que reflejan su dirección en paredes con Vector3.Reflect y pueden saltar entre enemigos. El diseño original pedía tres rebotes base y crecimiento por nivel.
+  6. Clavadora Neumática / PneumaticNailerWeapon / #FFBE0B — barras rápidas que atraviesan enemigos y se detienen en cobertura.
+  7. Mortero de Ácido / AcidMortarWeapon / #38B000 — botes parabólicos que dejan charcos burbujeantes con daño por ticks y ralentización. La especificación original pidió un slow del 30 %.
+  8. Pulso Gravitacional / GravityPulseWeapon / #8338EC — cono hacia la mayor densidad visible, con empuje que respeta paredes. Más proyectiles agregan ondas hasta cubrir 360°.
+  9. Láser Industrial / IndustrialLaserWeapon / #FF1654 — corte continuo de 1,5 s según el diseño. Si pierde el blanco busca otro durante la misma activación. Los haces adicionales son independientes.
+ 10. Radiador de Plasma / PlasmaRadiatorWeapon / #FB5607 — conos de partículas cúbicas con boquillas adicionales e ignora el 50 % de la armadura.
+ 11. Bahía de Micro-Drones / MicroDroneBayWeapon / #3A86FF — drones que orbitan brevemente, buscan blancos con LOS, disparan y detonan al agotar batería.
+ 12. Minas Magnéticas / MagneticMineLayerWeapon / #FF0055 — minas en abanico que saltan hacia un enemigo, se adhieren y detonan con retardo. El diseño original fijó 0,4 s tras adherirse.
+ 13. Agujas de Viento / #FFD46A — ráfagas de agujas y sinergia con el Blink Dash de Aero-X.
+ 14. Red de Inducción / #45F5DB — descargas que ralentizan grupos.
+ 15. Cañón de Escoria / #FF7624 — cargas explosivas.
+ 16. Aguijón Cobalto / #529BFF — rayos instantáneos que ignoran el 35 % de la armadura.
+ 17. Emisor Isotópico / #9AFF35 — pulsos, con tres objetivos adicionales por cada proyectil extra.
+
+Fortalezas
+- Cuatro ranuras para tipos distintos y cinco grados por fortaleza en el catálogo actual. Elegir una repetida la sube en su ranura. El generador filtra los tipos nuevos si las ranuras están llenas y excluye las mejoras al máximo.
+- Originales por nivel — Salud máxima +20 y cura 20, Ataque +15 %, Armadura +15, Movimiento +7 %, Velocidad de ataque +12 %, Cantidad de proyectiles +1 y Robo de vida +1 % del daño efectivo. El daño recibido por armadura usa el factor 100 / (100 + armadura).
+- Añadidas por nivel — Precisión +4 puntos de probabilidad crítica, Alcance +6 %, Radio de área +8 %, Recarga de esquiva +9 % de velocidad de recarga, Regeneración +0,55 PS/s y Magnetismo +1 m de atracción de EXP.
+
+7. EXPERIENCIA, ÍTEMS Y DESAFÍOS
+
+- Las orbes de enemigos tienen tres rarezas de EXP. La verde tiene 80 % de probabilidad, la azul 15 % y la roja 5 %. El ajuste inicial de 0,5 EXP verde se duplicó más adelante para todas las orbes. Con el valor base actual, verde da 1 EXP, azul 1,6 EXP (+60 %) y roja 2,2 EXP (+120 %). El enemigo que la suelta puede modificar la cantidad base.
+- Se corrigió que en partidas largas se dejaran de soltar orbes al agotar la reserva inicial. Las orbes se acumulan y el depósito crece a demanda. La EXP fraccionaria se guarda en milésimas y el sobrante permanece para el siguiente nivel.
+- La primera subida requiere 12 EXP. El umbral crece 8 EXP por nivel. Cada subida pausa la partida, ofrece tres opciones y permite elegir una, con una pantalla por cada nivel pendiente.
+- Los ítems tienen cuatro rarezas, copias acumulables y pesos configurables. El catálogo actual tiene 22, repartidos en 5 comunes, 11 poco comunes, 3 épicos y 3 legendarios, acorde al pedido de añadir sobre todo ítems verdes. Pesos actuales por rareza — 38, 54, 7 y 1.
+- Comunes — Placa de repuesto, Imán de recogida, Aleación cerámica, Junta protectora y Kit de sellado.
+- Poco comunes — Motor auxiliar, Refrigerador, Nanorreplicador, Visor calibrado, Lente telescópica, Difusor de impacto, Relé de evasión, Válvula de impulso, Actuador de precisión, Supresor cinético y Pistón de arranque.
+- Épicos — Condensador, Munición doble y Descarga de represalia. Legendarios — Núcleo vampírico, Reactor legendario y Escudo de fase.
+- Las copias se combinan linealmente o con rendimiento decreciente según el efecto. El inventario muestra las copias y la bonificación activa calculada.
+- La muerte borra nivel, equipo, EXP y bonificaciones de la partida. El intento siguiente empieza en fase 1 con estadísticas base y el arma del chasis seleccionado. Se conserva el historial y los desbloqueos de desafíos. La prueba rápida y las ayudas quedan fuera de los récords.
+- El pedido de desafíos evolucionó a retos exigentes con exactamente un objetivo por desafío. Sus recompensas habilitan chasis, armas, fortalezas e ítems en el catálogo, en lugar de otorgar niveles de equipo al iniciar un intento.
+
+Desafíos actuales y recompensa
+  - Primer contacto — 220 bajas en fase 1 → Espectro.
+  - Nuevo sector — llegar a fase 4 → Bastión.
+  - Cartógrafo — explorar 85 % de fase 1 → Aero-X.
+  - Acceso remoto — recoger ítems de 10 computadoras en fase 2 → Tesla-V.
+  - Saturación de fuego — alcanzar nivel 20 en una partida → Cantidad de proyectiles.
+  - Cazacoronas — derrotar 18 élites en una partida → Pyros.
+  - Artillería pesada — 650 bajas en una partida → Lanzamisiles.
+  - Sector carmesí — derrotar 3 minijefes en fase 3 → Robo de vida.
+  - Línea de defensa — defender 3 generadores en una partida → Láser Industrial.
+  - Señal restablecida — activar 9 balizas en una partida → Minas Magnéticas.
+  - Blindaje de emergencia — derrotar 12 élites en fase 4 → Escudo de fase.
+  - Piezas recuperadas — registrar 35 montones de chatarra en una partida → Descarga de represalia.
+  - Rumbo al guardián — derrotar 6 minijefes en una partida → Reactor legendario.
+  - Precisión táctica — 1.200 bajas en una partida → Azel.
+  - Cazagigantes — derrotar 8 minijefes en una partida → Bahía de Micro-Drones.
+  - Escape completado — cruzar el portal final → Bio-Core.
+
+8. ENEMIGOS Y BALANCE VIGENTE
+
+- Los robots de la horda avanzan directamente hacia el jugador y chocan con la cobertura. Se añadieron animaciones de marcha sincronizadas con el movimiento y una animación en la que los enemigos emergen del suelo. El dron artillero flota por diseño. El francotirador tiene comportamiento propio de distancia y búsqueda de LOS.
+- La infantería básica se bajó a 25 PS y los corredores a 17 PS. El francotirador tiene 15 PS y 20 de daño base. El kamikaze tiene 20 PS y 25 de daño base. Se ajustaron hitboxes para reducir balas que atraviesan un enemigo.
+- El francotirador posee un ojo rojo y un cañón integrado en el brazo derecho. Traza un láser rojo en el suelo durante 2 s. Una pared Obstacle interrumpe la fijación. Su bala se ralentizó a 60 m/s.
+- El kamikaze tiene una rueda central y una coraza agrietada con núcleo carmesí pulsante. Se detiene cerca del jugador, avisa durante 0,5 s y detona en un radio de 5,2 m. La detonación también alcanza a enemigos expuestos.
+- Los élites llevan corona flotante. Existe un élite de objetivo y grupos periódicos de refuerzo en las fases, incluida la del jefe. Los minijefes aparecen cada 3 minutos activos del sector, con tamaño 2,65 veces el de la infantería, calavera roja flotante y barra de salud. El jefe final usa su propia barra.
+- Los rezagados a más de 45 m se reubican en puntos despejados dentro de la vista y vuelven a emerger. Al inicio llegan hasta dos por tanda cada 2,5 s. El ritmo aumenta gradualmente después de 1:30 hasta permitir diez por tanda a partir de 3:30. Reubicarlos conserva su vida y la reubicación no cuenta como baja.
+
+Estadísticas base de la fase 1 con el recurso actual
+  Arquetipo                PS          Daño base       Velocidad base
+  Infantería básica        25          12              2,50 m/s
+  Corredor                 17          12              4,00 m/s
+  Tanque                  105          18              1,50 m/s
+  Artillero                35          12              1,80 m/s
+  Enjambre                13,3         12              4,875 m/s
+  Francotirador            15          20              2,625 m/s
+  Kamikaze                 20          25              6,375 m/s
+  Élite                   140          12              2,50 m/s
+  Minijefe                280          20,4            1,90 m/s
+  Jefe                  1.050          27,6            1,80 m/s
+  Los valores del jefe son la base de cálculo. Aparece en la fase 4, con
+  escalado de esa fase y escudo. La salud aumenta 45 % de la base por fase
+  adicional, el daño 12 % y la velocidad 8 %, previo a efectos de combate.
+
+Último cambio de balance
+- El usuario reportó que la cantidad de enemigos dificultaba llegar a 1:30. La versión anterior empezaba con un límite de 36 y aceleraba muy pronto con las primeras bajas. El nuevo comienzo suelta enemigos de uno en uno con un intervalo inicial de 2,8 s.
+- Límite de horda normal — 6 al arrancar, 8 a los 30 s, 10 al minuto y 12 al 1:30. Las bajas no aceleran el comienzo. Más adelante tienen un efecto reducido y limitado, y el tiempo de partida es el factor principal. El crecimiento de la horda regular tiene un techo de 56, con cupos separados para encuentros especiales.
+- Primero aparece infantería. Los corredores entran desde 0:30, tanques desde 1:30, artilleros desde 2:00, kamikazes desde 2:45, francotiradores desde 4:00 y enjambres desde 5:00 de tiempo acumulado. Son umbrales de elegibilidad de aparición.
+- Los primeros grupos de refuerzo se habilitan al 2:05 de la fase 1, 0:55 de la fase 2, 0:45 de la fase 3 y 0:32 de la fase 4. Sus integrantes emergen escalonados. El temporizador de minijefes va por fase, mientras la progresión general de la horda continúa al cruzar el portal.
+
+9. IMPLEMENTACIÓN Y PRUEBAS
+
+- Organización de Assets/_Project/Scripts — Core, VoxelEngine, Player, Combat, Weapons, Enemies, Progression, Items, Objectives, World, UI, Presentation y Editor.
+- Puntos de entrada — GameSession gestiona arranque, tiempo y transiciones. CampaignProgress mantiene fase y cronómetros. StageWorld y ArenaLayout crean sectores y distribuyen objetivos. MapExploration lleva la niebla del mapa. EnemySpawner controla cadencia, composición, refuerzos, minijefes y reubicación. ThirdPersonMotor y RobotLocomotion gestionan movimiento y animación. PrototypeHUD dibuja la interfaz.
+- Datos editables — Assets/_Project/Voxel/Data/GameCatalog.asset, PrototypeSettings.asset y StageCatalog.asset. Las armas, incluidas sus estadísticas y emisiones, están descritas también en ARMAS.md. CONTROLES.txt recoge entradas. Tools/Verificar_y_compilar.ps1 ejecuta la verificación y puede generar el ejecutable.
+- Optimizaciones trabajadas — recursos compartidos, mallas fusionadas, depósitos reutilizables para proyectiles, enemigos y efectos, precalentamiento repartido en fotogramas, ampliación del depósito de EXP a demanda y perfiles Equilibrado y Ligero. F3 alterna perfiles. El juego tiene objetivos de 60 FPS en partida y 30 FPS en menú o pausa, con escalas de renderizado de 0,9 y 0,7 respectivamente.
+- Suelo y estructuras — se revisaron capturas del juego de las cuatro fases y pasaron cuatro pruebas de juego centradas en fábricas y arena final. Para los interactivos, pasaron ocho pruebas y se revisaron capturas de las fases 1 y 2.
+- Menú — pasaron tres pruebas del desplazamiento, las páginas del menú y el hangar. Se comprobó la panorámica en Windows y que pulsar Jugar abre la selección de personaje. Tras quitar la pantalla de carga pasaron cuatro pruebas de arranque, incluida una pulsación temprana de Jugar.
+- Último ajuste de hordas — pasaron 15 pruebas EditMode y 7 PlayMode. Una partida normal automatizada con Centinela alcanzó 1:40 sin invulnerabilidad, con 42 bajas, salud mínima de 20,7 PS y un máximo observado de cuatro enemigos regulares simultáneos en esa prueba. Unity compiló y se verificó la copia del ejecutable actualizado.
+- Registros recientes — TestResults/GentleOpeningEditMode.xml, TestResults/GentleOpeningPlayMode.xml, TestResults/GentleOpeningWindowsBuild.log, TestResults/RoboVoidStartupPlayMode.xml, TestResults/RoboVoidMenuVerified.xml y TestResults/IndustrialInteractablesVerified.xml.
+- Documentación histórica — Docs/Etapas_1_a_4.md describe el prototipo anterior. Docs/Verificacion_de_entrega.md registra una verificación del 30 de octubre de 2026, en la que aún faltaban el ejecutable y las pruebas nativas. Los registros posteriores de TestResults y el código actual sirven para consultar el estado más reciente. Algunas cifras de apariciones y armas iniciales en LEEME_PRIMERO.md corresponden a revisiones anteriores.

@@ -1,0 +1,13 @@
+{
+  "name": "RobotSurvivor.EditMode.Tests",
+  "references": [
+    "RobotSurvivor.Runtime",
+    "RobotSurvivor.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

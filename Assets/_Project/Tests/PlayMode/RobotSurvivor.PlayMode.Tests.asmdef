@@ -1,0 +1,10 @@
+{
+  "name": "RobotSurvivor.PlayMode.Tests",
+  "references": [
+    "RobotSurvivor.Runtime",
+    "Unity.InputSystem"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

@@ -1,0 +1,34 @@
+ROBOT SURVIVOR — CONTROLES
+
+WASD: movimiento.
+Jugar: elige un robot, gira el modelo con los botones y pulsa Confirmar y jugar.
+En el hangar: flechas arriba/abajo cambian de chasis; Escape vuelve al inicio.
+Los botones Mover y Evasión del hangar muestran las animaciones de los chasis con habilidades propias.
+Ratón: cámara en tercera persona.
+Espacio: salto alto del jugador.
+Shift izquierdo: evasión del chasis equipado.
+Aero-X patina con inercia y usa Blink Dash para atravesar paredes delgadas.
+Tesla-V levita sobre las trampas terrestres y usa Salto Voltaico para dañar y paralizar al despegar y aterrizar.
+Pyros acelera tras dos segundos en línea recta. Su Estallido Propulsado empuja al despegar.
+Azel cambia de dirección de inmediato. Si esquiva justo antes de un impacto, recarga sus armas.
+Bio-Core emite ondas al caminar. Su Foso Tóxico lo protege durante un segundo y deja un charco de daño.
+E: usa una computadora, activa una baliza, abre un pilar de recompensa o entra a un portal cercano.
+Para activar una baliza, elimina 8 enemigos dentro de su círculo. Cuando la torre cambie de ámbar a cian, acércate y pulsa E. Activar las tres del sector da +10% de ataque durante el intento.
+Permanece 10 segundos seguidos dentro del círculo de un pilar dorado. Si sales antes, la cuenta vuelve a empezar.
+Cuando el círculo se ponga verde, pulsa E dentro del área para elegir una de tres recompensas. Puedes cerrar la selección con Esc y volver más tarde.
+Mantener TAB: mapa completo del sector (el combate continúa).
+I: inventario y estadísticas.
+Escape: pausa o regreso.
+F3: perfil Ligero o Equilibrado.
+F1: herramientas de prueba si se habilitan en Ajustes.
+
+Los ataques son automáticos en 360 grados y respetan las paredes.
+Sobrevive diez minutos en cada uno de los tres primeros sectores y presiona E cerca del portal abierto.
+En la cuarta fase, el jefe aparece desde el inicio en una arena con colinas. Sube a las cimas para alcanzar los pilares.
+Desactiva cuatro pilares: permanece 20 segundos seguidos dentro de cada círculo.
+Salir del círculo reinicia esa cuenta; pausar la congela. Consulta su ubicación en TAB.
+Al apagar los cuatro pilares puedes dañar al jefe. Derrotarlo abre el portal final.
+Pulsa E dentro del círculo de un pilar de escudo apagado para elegir su recompensa.
+Al morir pierdes las mejoras del intento.
+La prueba rápida reduce los tres primeros sectores a sesenta segundos cada uno y queda fuera del historial.
+

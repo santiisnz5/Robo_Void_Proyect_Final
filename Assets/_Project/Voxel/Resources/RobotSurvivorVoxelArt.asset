@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2708f2efe612a9e4eaf0fa8c48ab4c9c, type: 3}
+  m_Name: RobotSurvivorVoxelArt
+  m_EditorClassIdentifier: RobotSurvivor.Runtime::RobotSurvivor.Prototype.VoxelArtSet
+  surface: {fileID: 2100000, guid: 6616e25d5deb70646accf54b75b1ccac, type: 2}
+  effects: {fileID: 2100000, guid: a1bf739acd7575d428cef31daef940d2, type: 2}
+  enemySurface: {fileID: 2100000, guid: 2fe14e41775e8ee45b04abff1f0cf41c, type: 2}
+  terminalSurface: {fileID: 2100000, guid: 3741b79a0335b274d9b64ec519f8e9e6, type: 2}
+  floor: {fileID: 4300000, guid: 50ab6b7e5d9dcf2429a12a41a3ae3d9b, type: 2}
+  wall: {fileID: 4300000, guid: 8c3f021b7a18afd40aef61483b82aafc, type: 2}
+  computer: {fileID: 4300000, guid: 3713e65da656f4e42b0666b6734d58a3, type: 2}
+  screen: {fileID: 4300000, guid: ae03091809a9e0549b133dd1d825dc6a, type: 2}
+  beacon: {fileID: 4300000, guid: f1ff155f5a8e4ad40a540b68f4d70779, type: 2}
+  generator: {fileID: 4300000, guid: f1ff155f5a8e4ad40a540b68f4d70779, type: 2}
+  plate: {fileID: 4300000, guid: bde9fe40bfee68943897ec137988fb78, type: 2}
+  portalFrame: {fileID: 4300000, guid: 7a89cee9aae9b924680132dcbd5142b0, type: 2}
+  vortex: {fileID: 4300000, guid: 6e3bb4c79184a0149ae92436e34bc736, type: 2}
+  portalCore: {fileID: 4300000, guid: 76bb0478aa879e443915e75119f194fa, type: 2}
+  robot: {fileID: 4300000, guid: 32301ab2916a61442be2fe0fd7e9705d, type: 2}
+  robotTorso: {fileID: 4300000, guid: aeeabdefb55d4ef4db3cfbf21d0abc6f, type: 2}
+  crystal: {fileID: 4300000, guid: ccdca913278f1df4895d09fb184360cc, type: 2}
+  nut: {fileID: 4300000, guid: c09f42370863e9c4797753f538542896, type: 2}
+  missile: {fileID: 4300000, guid: 0982887bfbf89f348a2335ae99ce3bcb, type: 2}
+  blade: {fileID: 4300000, guid: baf938f529652654f94a8decc808eccb, type: 2}
+  enemyShot: {fileID: 4300000, guid: a7587e84d87bd56498272ed5dc5c81e4, type: 2}
+  robotHead: {fileID: 4300000, guid: e381df6e1e922394d9af0448dd25fb51, type: 2}
+  robotShoulder: {fileID: 4300000, guid: 1037a51206066784299e3f18a47c0d27, type: 2}
+  robotUpperArm: {fileID: 4300000, guid: cfb00817dfa5fff4eb0f693abaef5ae9, type: 2}
+  robotForearm: {fileID: 4300000, guid: 03b200c026247c54cac52861aec35d66, type: 2}
+  robotLeftHand: {fileID: 4300000, guid: 289d4e4a3bf5a2f49a58d072a01a90a7, type: 2}
+  robotRightHand: {fileID: 4300000, guid: b97f63c9ba4e1cc4f837aa0c154c09f4, type: 2}
+  robotThigh: {fileID: 4300000, guid: 19289f76344e8744e8fe0a9ddf699aa0, type: 2}
+  robotShin: {fileID: 4300000, guid: 67e9ae9a39d43ac4bbe33a65b9460e18, type: 2}
+  enemyArm: {fileID: 4300000, guid: 0008050ffeb3a3d4381e703a58c9314c, type: 2}
+  enemyLeftForearm: {fileID: 4300000, guid: 7ede45b33fd69ad498521646d6be802e, type: 2}
+  enemyRightForearm: {fileID: 4300000, guid: 8806546b341c7dd44a007850f5ee3687, type: 2}
+  enemyGunForearm: {fileID: 4300000, guid: b643e2e353c9ff14e809a9915b211083, type: 2}
+  enemyThigh: {fileID: 4300000, guid: 8cdf73ac9a23f0e43ad9e352e0d1e483, type: 2}
+  enemyShin: {fileID: 4300000, guid: d0d3492d63be3934899d2e61a41fa86d, type: 2}
+  bossHull: {fileID: 4300000, guid: 48776582f6a3ee6428c69a5c01908d9a, type: 2}
+  bossTurret: {fileID: 4300000, guid: 19f77fb30935a2a4fada5baa413e8435, type: 2}
+  bossCannons: {fileID: 4300000, guid: ec54e199d25a87c458b11e756f59e1c1, type: 2}
+  bossTrack: {fileID: 4300000, guid: eab6daa1990bd1549aeec353f44511a0, type: 2}
+  droneFanHousing: {fileID: 4300000, guid: 629d437dcb5b8174989c65be9ce20b4e, type: 2}
+  dronePropeller: {fileID: 4300000, guid: 9a1e752423d619b4492fb95bac45f1ae, type: 2}
+  droneExhaust: {fileID: 4300000, guid: c870cd79df36e0a478ae25ebecfc4927, type: 2}
+  enemies:
+  - {fileID: 4300000, guid: e2163ff753f62b748bbf05ee8080bee9, type: 2}
+  - {fileID: 4300000, guid: a466b3946ad480c4ba00fa1aa419bc2c, type: 2}
+  - {fileID: 4300000, guid: dd094650ec0ee6f419e69be4c88b84d9, type: 2}
+  - {fileID: 4300000, guid: 7e94b8c6569523d42ba505d6e51bcd96, type: 2}
+  - {fileID: 4300000, guid: 44b4072abe664474dabf8e6b8b2bee92, type: 2}
+  - {fileID: 4300000, guid: 48776582f6a3ee6428c69a5c01908d9a, type: 2}
+  - {fileID: 4300000, guid: 176d4c624bba2534a8bd670f6477b163, type: 2}
+  weaponMounts:
+  - {fileID: 4300000, guid: 9f645cc09a4c7a748aed2f927870024b, type: 2}
+  - {fileID: 4300000, guid: 141be7f4b126cd84bb88f906a07d77de, type: 2}
+  - {fileID: 4300000, guid: 5df5b60dc751c764a8f1c24e14617fc5, type: 2}
+  - {fileID: 4300000, guid: 879f29079bb694e43abfc9dd19756982, type: 2}
+  - {fileID: 4300000, guid: ff37e8c87b71b0f48b9a003dfb40daf5, type: 2}
+  - {fileID: 4300000, guid: 3f47195a358ae3644a6e4663f5e93b3a, type: 2}
+  - {fileID: 4300000, guid: 5ad9b469896c5b8488f6018cd7d3402f, type: 2}
+  - {fileID: 4300000, guid: 996453b9525a82749a0046d2b09ea3c0, type: 2}
+  - {fileID: 4300000, guid: 45337c776bf0cfd429e4e54aa507670e, type: 2}
+  - {fileID: 4300000, guid: 0de5dabb2e0b53c439e2dd1072c7004e, type: 2}
+  - {fileID: 4300000, guid: a3f7ead6dfdd79b4791056036b541e08, type: 2}
+  - {fileID: 4300000, guid: 0d73c70db1bf8454e8b0426de263f173, type: 2}
+  - {fileID: 4300000, guid: 04f056d2f6726b543b9a5661f2ab5706, type: 2}
+  - {fileID: 4300000, guid: 9acde1f610df39f49bad10becdd4bbfe, type: 2}
+  - {fileID: 4300000, guid: d74b2ae6f1eb7da4fa965aea6400e80d, type: 2}
+  - {fileID: 4300000, guid: 4f052018a5d25fa4281b797bce77b6de, type: 2}
+  - {fileID: 4300000, guid: 4b84b57a032a9d540aa0908751e40fd7, type: 2}
+  weaponProjectiles:
+  - {fileID: 4300000, guid: c09f42370863e9c4797753f538542896, type: 2}
+  - {fileID: 4300000, guid: baf938f529652654f94a8decc808eccb, type: 2}
+  - {fileID: 4300000, guid: 5a116a561fa6e63408c4e6999bec0f93, type: 2}
+  - {fileID: 4300000, guid: 0982887bfbf89f348a2335ae99ce3bcb, type: 2}
+  - {fileID: 4300000, guid: c5d8599f249ae6149be3b04f9069ba6d, type: 2}
+  - {fileID: 4300000, guid: cc584516861ee7245a8fa0598a312b44, type: 2}
+  - {fileID: 4300000, guid: c3bfae4087946b34fa6e981589d9ea70, type: 2}
+  - {fileID: 4300000, guid: 21bea11856b77a341b738f6c69b39e41, type: 2}
+  - {fileID: 4300000, guid: 6c9010a195b0f224eafda3a289e6b0f1, type: 2}
+  - {fileID: 4300000, guid: 301df617224aaae4f97d586b08d96726, type: 2}
+  - {fileID: 4300000, guid: 4bb3ceca20d881647859119eaaedf34a, type: 2}
+  - {fileID: 4300000, guid: 107deb3ecb784db4dabcb9c187adeca3, type: 2}
+  - {fileID: 4300000, guid: 9a7b39edffef5be4faff42a7a87c537a, type: 2}
+  - {fileID: 4300000, guid: 96de9b6a668cc7949a92560747746cfc, type: 2}
+  - {fileID: 4300000, guid: ba9ec26aee2993849a069f9848b30bbf, type: 2}
+  - {fileID: 4300000, guid: db72cb380f257b647875620b60f9592f, type: 2}
+  - {fileID: 4300000, guid: b20a017e5f092914583f4934a57633d9, type: 2}
+  acidPuddle: {fileID: 4300000, guid: a2ceafbb63326c14c89eccb053f13c51, type: 2}
+  weaponImpacts:
+  - {fileID: 4300000, guid: 1b765a0e89f9d6849af1453018ec0eda, type: 2}
+  - {fileID: 4300000, guid: ca6830c2b0dfc2147811dbff3b91e132, type: 2}
+  - {fileID: 4300000, guid: e87e53e51d3c1cb4ab64230a13d7e948, type: 2}
+  - {fileID: 4300000, guid: f8602cb835152f8428d575ae71c0df7e, type: 2}
+  - {fileID: 4300000, guid: 271b6c6221a61374082f9d0d5da02afe, type: 2}
+  - {fileID: 4300000, guid: 06a064e5e2a69c444a09cb5ceb6453bb, type: 2}
+  - {fileID: 4300000, guid: 9cb1dea161f17ce44b6483c98e4e4a29, type: 2}
+  - {fileID: 4300000, guid: 48ba04a1c761e754790af3d784e47d12, type: 2}
+  - {fileID: 4300000, guid: 8a6a5b0160a67c4429467819e0a54e3b, type: 2}
+  - {fileID: 4300000, guid: 5756019400f67ec4189b639c02733c36, type: 2}
+  - {fileID: 4300000, guid: e5fd99737c360e943a76437a8f0c953b, type: 2}
+  - {fileID: 4300000, guid: 55ed4dd1fbf620e4684e60f9304b3c9b, type: 2}
+  - {fileID: 4300000, guid: 01fea6eadc6d7fb4ea86dc9f40609627, type: 2}
+  - {fileID: 4300000, guid: 23f85c615b1a72f41ba9935cb8d023f4, type: 2}
+  - {fileID: 4300000, guid: 6281e0fb6b8435c4784583ca040dc78b, type: 2}
+  - {fileID: 4300000, guid: 70e14e058cf9a754d8bf2bcc506365ec, type: 2}
+  - {fileID: 4300000, guid: 7b25c758b60986a4090de324ce7ddd5d, type: 2}

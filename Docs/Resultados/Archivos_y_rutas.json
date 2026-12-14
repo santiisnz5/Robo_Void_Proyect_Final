@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "checks": 2260,
+  "stages": [
+    {
+      "stage": 1,
+      "title": "Deposito de chatarra",
+      "terminal_variants": 6,
+      "reachable_targets_checked": 72
+    },
+    {
+      "stage": 2,
+      "title": "Planta de ensamblaje",
+      "terminal_variants": 6,
+      "reachable_targets_checked": 72
+    },
+    {
+      "stage": 3,
+      "title": "Central energetica",
+      "terminal_variants": 6,
+      "reachable_targets_checked": 72
+    },
+    {
+      "stage": 4,
+      "title": "Nucleo de control",
+      "terminal_variants": 6,
+      "reachable_targets_checked": 72
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "scope": "Static file, asset, wave and grid reachability checks. No native Unity execution."
+}
