@@ -123,6 +123,7 @@ namespace RobotSurvivor.Prototype
         public bool InventoryOpen { get; private set; }
         public bool SettingsOpen { get; set; }
         public bool IsPlaying => State == RunState.Playing && !DebugOpen && !InventoryOpen;
+        internal bool IsChoosingReward => State is RunState.ChoosingUpgrade or RunState.ChoosingItem or RunState.ChoosingPillar;
         public bool MapOpen => IsPlaying && !SettingsOpen && input != null && input.MapHeld;
         public bool IsSightTest => sightTest;
         public bool QuickMode { get; private set; }
@@ -1422,8 +1423,8 @@ namespace RobotSurvivor.Prototype
             if (audioSystem == null || State is RunState.Booting or RunState.Transitioning) return;
             MusicCue cue = State == RunState.MainMenu ? MusicCue.Hangar :
                 Campaign != null && (Campaign.Overloaded || Campaign.BossActive) ? MusicCue.Overload : MusicCue.Combat;
-            bool choosingReward = State is RunState.ChoosingItem or RunState.ChoosingPillar;
-            bool paused = choosingReward || State is RunState.Paused or RunState.ChoosingUpgrade || DebugOpen || InventoryOpen;
+            bool choosingReward = IsChoosingReward;
+            bool paused = choosingReward || State == RunState.Paused || DebugOpen || InventoryOpen;
             audioSystem.SetMusic(cue, paused, choosingReward);
         }
         private void OnApplicationFocus(bool focused)

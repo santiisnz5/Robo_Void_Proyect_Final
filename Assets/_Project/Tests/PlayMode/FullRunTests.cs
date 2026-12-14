@@ -1440,10 +1440,29 @@ namespace RobotSurvivor.Tests
         }
         [UnityTest] public IEnumerator XpChoicesPauseAndCannotBeDoubleConsumed()
         {
-            session.StartNewRun(true); session.GainExperience(100); Assert.AreEqual(RunState.ChoosingUpgrade, session.State); Assert.AreEqual(4, session.Progression.PendingChoices);
+            session.StartNewRun(true);
+            var sources = session.GetComponent<GameAudio>().GetComponents<AudioSource>();
+            var rewardMusic = System.Array.Find(sources, source => source.clip != null && source.clip.name == "RewardLoop");
+            var combat = System.Array.Find(sources, source => source.clip != null && source.clip.name == "NormalLoop");
+            Assert.NotNull(rewardMusic);
+            Assert.NotNull(combat);
+            Assert.False(rewardMusic.isPlaying);
+
+            session.GainExperience(100);
+            Assert.AreEqual(RunState.ChoosingUpgrade, session.State);
+            Assert.AreEqual(4, session.Progression.PendingChoices);
+            Assert.True(rewardMusic.isPlaying && rewardMusic.loop);
+            Assert.False(combat.isPlaying);
             double time = session.Campaign.TotalSeconds; yield return null; Assert.AreEqual(time, session.Campaign.TotalSeconds);
-            for (int i = 0; i < 4; i++) { Assert.AreEqual(3, session.Options.Count); session.Choose(0); }
+            for (int i = 0; i < 4; i++)
+            {
+                Assert.AreEqual(3, session.Options.Count);
+                Assert.True(rewardMusic.isPlaying);
+                session.Choose(0);
+            }
             Assert.AreEqual(RunState.Playing, session.State); session.Choose(0); Assert.AreEqual(0, session.Progression.PendingChoices);
+            Assert.False(rewardMusic.isPlaying);
+            Assert.True(combat.isPlaying);
         }
         [UnityTest] public IEnumerator EnemiesWalkAndRestoreTheirAppearanceWhenReused()
         {

@@ -183,7 +183,7 @@ namespace RobotSurvivor.Prototype
                 {
                     if (Event.current.type == EventType.Repaint && !session.MapOpen && session.State != RunState.Transitioning)
                         DrawCombat();
-                    if (session.State is RunState.ChoosingUpgrade or RunState.ChoosingItem or RunState.ChoosingPillar) DrawChoices();
+                    if (session.IsChoosingReward) DrawChoices();
                     else if (session.State == RunState.Dead || session.State == RunState.Victory) DrawResult();
                     else if (session.DebugOpen) DrawDebug();
                     else if (session.InventoryOpen) DrawInventory();
